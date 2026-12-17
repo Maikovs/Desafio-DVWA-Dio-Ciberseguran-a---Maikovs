@@ -1,4 +1,4 @@
-# Desafio-DVWA-Dio-Cibersegurança - Maikovs
+# Desafio-Brute Force de Senhas com Medusa e Kali Linux Dio-Cibersegurança - Maikovs
 Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
 
 Este repositório documenta as minhas atividades práticas realizadas durante o curso Simulando Ataques de Brute Force com Medusa, da DIO (Digital Innovation One).
@@ -31,7 +31,7 @@ Após concluir a configuração, executei o comando ifconfig para visualizar as 
 Com isso, consegui identificar o IP do alvo, que seria utilizado posteriormente para realizar os testes de segurança com as ferramentas do Kali Linux.
 <br>
 <br>
-**Comando utilizado: ifconfig**
+Comando utilizado: **ifconfig**
 
   <img width="721" height="400" alt="image" src="https://github.com/user-attachments/assets/deb22cfc-8120-4c01-a0d7-eb5108de0253" /> 
 
@@ -42,7 +42,7 @@ Após identificar o endereço IP do alvo, utilizei a ferramenta Nmap para realiz
 Essa etapa foi importante para confirmar a comunicação entre minha máquina Kali Linux e a máquina Metasploitable 2 antes de iniciar os testes de segurança.
 <br>
 <br>
-**Comando utilizado: sudo nmap -sn 10.0.2.3**
+Comando utilizado: **sudo nmap -sn 10.0.2.3**
 
 <img width="570" height="158" alt="image" src="https://github.com/user-attachments/assets/a861f473-4067-499a-914f-ea79a4345450" />
 
@@ -53,7 +53,7 @@ Após confirmar que o host estava ativo na rede, dei continuidade ao processo de
 Essa etapa permitiu identificar quais serviços estavam disponíveis na máquina Metasploitable 2, fornecendo informações importantes para orientar as próximas etapas dos testes de segurança.
 <br>
 <br>
-**Comando utilizado: sudo nmap -sS -sV -F --reason -oN scan.txt**
+Comando utilizado: **sudo nmap -sS -sV -F --reason -oN scan.txt**
 
 <img width="818" height="503" alt="image" src="https://github.com/user-attachments/assets/2292276a-b3be-423d-bfdd-4f6045765f9a" />
 
@@ -75,9 +75,9 @@ Para isso, utilizei o comando echo no Kali Linux para criar arquivos contendo po
 Essa abordagem permitiu trabalhar com listas personalizadas, que posteriormente foram utilizadas pela ferramenta Medusa durante as simulações de tentativas de autenticação no serviço FTP.
 <br>
 <br>
-**Comando utilizado: echo -e "user\nmsfadmin\nadmin\nroot\nservice" > usuarios.txt** 
+Comando utilizado: **echo -e "user\nmsfadmin\nadmin\nroot\nservice" > usuarios.txt** 
 
-**Comando utilizado: echo -e "user\nmsfadmin\nadmin\nroot\nservice\npasswd\npassword" > senhas.txt**
+Comando utilizado: **echo -e "user\nmsfadmin\nadmin\nroot\nservice\npasswd\npassword" > senhas.txt**
 <br>
 <br>
 <img width="711" height="103" alt="image" src="https://github.com/user-attachments/assets/48bcb84a-d028-4395-87bf-5663688f05f4" />
@@ -90,7 +90,7 @@ Nessa etapa, configurei a ferramenta para utilizar o endereço IP da máquina al
 
 O objetivo foi simular tentativas de autenticação por força bruta e observar como o serviço FTP se comportava diante dessas tentativas.
 
-**Comando utilizado: sudo medusa -h 10.0.2.3 -U usuarios.txt -P senhas.txt -M ftp -t 6**
+Comando utilizado: **sudo medusa -h 10.0.2.3 -U usuarios.txt -P senhas.txt -M ftp -t 6**
 
 <img width="872" height="457" alt="image" src="https://github.com/user-attachments/assets/97a76e47-b8c2-409b-ac11-1856066269f7" />
 
@@ -104,5 +104,40 @@ O objetivo foi verificar se as credenciais identificadas durante a simulação e
 <br>
 <br>
 Feito isso, consegui efetuar Login utilizando as informações coletadas pelo Medusa!
+
+## Automação de tentativas em formulário Web (DVWA)
+
+Nesta etapa, o laboratório foi expandido para uma aplicação Web vulnerável, utilizando o **DVWA (Damn Vulnerable Web Application)**.
+
+O objetivo foi estudar e simular tentativas automatizadas de autenticação em formulários Web, compreendendo como ataques de força bruta podem explorar mecanismos de autenticação.
+
+Utilizei o **Burp Suite**, através do módulo Proxy, para interceptar e analisar as requisições HTTP realizadas durante a interação com o formulário Web do DVWA.
+
+O objetivo foi compreender como os dados enviados pelo navegador são transmitidos ao servidor e identificar os parâmetros envolvidos no processo de autenticação.
+
+<img width="1919" height="873" alt="image" src="https://github.com/user-attachments/assets/252095db-27f8-4835-9899-93797eea707e" />
+
+Após configurar a interceptação com o Burp Suite, realizei uma tentativa de login com credenciais inválidas no formulário Brute Force do DVWA.
+
+O objetivo foi obter uma requisição correspondente a uma tentativa de autenticação malsucedida (**FAIL**), permitindo analisar o comportamento da aplicação diante de credenciais incorretas.
+
+Após coletar as informações necessárias sobre o formulário de autenticação e analisar as requisições HTTP através do Burp Suite, utilizei a ferramenta **Medusa** em conjunto com as Wordlists personalizadas para realizar a simulação de ataque de força bruta contra o ambiente DVWA.
+
+O objetivo foi automatizar as tentativas de autenticação, utilizando combinações de usuários e senhas previamente definidas nas listas criadas durante o laboratório.
+
+Comando utilizado: **medusa -h 10.0.2.3 -U users.txt -P pass.txt -M http \
+         -m PAGE:'/dvwa/login.php' \
+         -m FORM:'username=^USER^&password=^PASS^&Login=Login' \
+         -m 'FAIL=Login failed' -t 6**
+
+<img width="978" height="783" alt="image" src="https://github.com/user-attachments/assets/c3ff8480-3a68-427b-bd5b-118b10d1980b" />
+
+Após a execução dos testes automatizados com o Medusa e as Wordlists personalizadas, a ferramenta identificou com sucesso um conjunto de credenciais válidas no formulário de autenticação Web do DVWA.
+
+<img width="1913" height="924" alt="image" src="https://github.com/user-attachments/assets/68c2f9ed-5a38-48a1-b219-af59bfd8db76" />
+
+A autenticação foi realizada com sucesso, confirmando que as credenciais identificadas pelo Medusa eram válidas.
+
+Após o login, obtive acesso autenticado à aplicação DVWA, podendo navegar pelas funcionalidades disponibilizadas ao usuário administrador no ambiente de laboratório.
 
 
