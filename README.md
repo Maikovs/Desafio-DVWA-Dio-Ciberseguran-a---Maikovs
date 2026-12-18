@@ -1,7 +1,7 @@
-## Desafio Brute Force de Senhas com Medusa e Kali Linux Curso Santander - Cibersegurança do Zero a prática - Maikovs
+## Desafio Brute Force de Senhas com Medusa e Kali Linux Curso Santander - Cibersegurança do Zero a prática - Maicon
 Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
 
-Este repositório documenta as minhas atividades práticas realizadas durante o curso Simulando Ataques de Brute Force com Medusa, da DIO (Digital Innovation One).
+Este repositório documenta as minhas atividades práticas realizadas durante o curso Simulando Ataques de Brute Force com Medusa, da DIO.
 O objetivo é compreender o funcionamento de ataques de força bruta em ambientes controlados, utilizando ferramentas de segurança para estudar mecanismos de autenticação e identificar possíveis vulnerabilidades.
 
 ## Ferramentas utilizadas:
@@ -62,7 +62,7 @@ Comando utilizado: **sudo nmap -sS -sV -F --reason -oN scan.txt**
 
 ## Escolha do serviço FTP - Porta 21
 
-Após identificar as portas abertas e as versões dos serviços em execução na máquina alvo, decidi iniciar os testes pelo serviço **FTP (File Transfer Protocol)**, que utiliza, por padrão, a porta **21**.
+Após identificar as portas abertas e as versões dos serviços em execução na máquina alvo, decidi iniciar os testes pelo serviço **FTP**, que utiliza, por padrão, a porta **21**.
 
 A escolha foi baseada nas informações obtidas durante a varredura com o Nmap, que permitiram identificar o serviço disponível e direcionar os próximos testes de autenticação.
 
