@@ -1,4 +1,4 @@
-# Desafio-Brute Force de Senhas com Medusa e Kali Linux Dio-Cibersegurança - Maikovs
+## Desafio Brute Force de Senhas com Medusa e Kali Linux Curso Santander - Cibersegurança do Zero a prática - Maikovs
 Simulando um Ataque de Brute Force de Senhas com Medusa e Kali Linux
 
 Este repositório documenta as minhas atividades práticas realizadas durante o curso Simulando Ataques de Brute Force com Medusa, da DIO (Digital Innovation One).
@@ -32,7 +32,8 @@ Com isso, consegui identificar o IP do alvo, que seria utilizado posteriormente 
 <br>
 <br>
 Comando utilizado: **ifconfig**
-
+<br>
+<br>
   <img width="721" height="400" alt="image" src="https://github.com/user-attachments/assets/deb22cfc-8120-4c01-a0d7-eb5108de0253" /> 
 
 ## Verificação do host com Nmap
@@ -43,9 +44,11 @@ Essa etapa foi importante para confirmar a comunicação entre minha máquina Ka
 <br>
 <br>
 Comando utilizado: **sudo nmap -sn 10.0.2.3**
-
+<br>
+<br>
 <img width="570" height="158" alt="image" src="https://github.com/user-attachments/assets/a861f473-4067-499a-914f-ea79a4345450" />
-
+<br>
+<br>
 ## Varredura e enumeração de portas com Nmap
 
 Após confirmar que o host estava ativo na rede, dei continuidade ao processo de reconhecimento, utilizando o Nmap para realizar uma varredura e identificar as portas abertas no endereço IP do alvo.
@@ -91,7 +94,8 @@ Nessa etapa, configurei a ferramenta para utilizar o endereço IP da máquina al
 O objetivo foi simular tentativas de autenticação por força bruta e observar como o serviço FTP se comportava diante dessas tentativas.
 
 Comando utilizado: **sudo medusa -h 10.0.2.3 -U usuarios.txt -P senhas.txt -M ftp -t 6**
-
+<br>
+<br>
 <img width="872" height="457" alt="image" src="https://github.com/user-attachments/assets/97a76e47-b8c2-409b-ac11-1856066269f7" />
 
 ## Resultado final e sucesso de Força Bruta
@@ -99,7 +103,8 @@ Comando utilizado: **sudo medusa -h 10.0.2.3 -U usuarios.txt -P senhas.txt -M ft
 Após obter um resultado positivo com a ferramenta **Medusa**, realizei um novo teste de autenticação diretamente pelo cliente FTP no terminal do Kali Linux.
 
 O objetivo foi verificar se as credenciais identificadas durante a simulação eram realmente válidas.
-
+<br>
+<br>
 <img width="550" height="280" alt="image" src="https://github.com/user-attachments/assets/56522b8e-7203-481a-82a6-702e0c9c0b88" />
 <br>
 <br>
@@ -114,9 +119,11 @@ O objetivo foi estudar e simular tentativas automatizadas de autenticação em f
 Utilizei o **Burp Suite**, através do módulo Proxy, para interceptar e analisar as requisições HTTP realizadas durante a interação com o formulário Web do DVWA.
 
 O objetivo foi compreender como os dados enviados pelo navegador são transmitidos ao servidor e identificar os parâmetros envolvidos no processo de autenticação.
-
+<br>
+<br>
 <img width="1919" height="873" alt="image" src="https://github.com/user-attachments/assets/252095db-27f8-4835-9899-93797eea707e" />
-
+<br>
+<br>
 Após configurar a interceptação com o Burp Suite, realizei uma tentativa de login com credenciais inválidas no formulário Brute Force do DVWA.
 
 O objetivo foi obter uma requisição correspondente a uma tentativa de autenticação malsucedida (**FAIL**), permitindo analisar o comportamento da aplicação diante de credenciais incorretas.
@@ -129,15 +136,109 @@ Comando utilizado: **medusa -h 10.0.2.3 -U users.txt -P pass.txt -M http \
          -m PAGE:'/dvwa/login.php' \
          -m FORM:'username=^USER^&password=^PASS^&Login=Login' \
          -m 'FAIL=Login failed' -t 6**
-
+<br>
+<br>
 <img width="978" height="783" alt="image" src="https://github.com/user-attachments/assets/c3ff8480-3a68-427b-bd5b-118b10d1980b" />
-
+<br>
+<br>
 Após a execução dos testes automatizados com o Medusa e as Wordlists personalizadas, a ferramenta identificou com sucesso um conjunto de credenciais válidas no formulário de autenticação Web do DVWA.
-
+<br>
+<br>
 <img width="1913" height="924" alt="image" src="https://github.com/user-attachments/assets/68c2f9ed-5a38-48a1-b219-af59bfd8db76" />
-
+<br>
+<br>
 A autenticação foi realizada com sucesso, confirmando que as credenciais identificadas pelo Medusa eram válidas.
 
 Após o login, obtive acesso autenticado à aplicação DVWA, podendo navegar pelas funcionalidades disponibilizadas ao usuário administrador no ambiente de laboratório.
+
+## Enumeração e ataque em protocolo SMBClient
+
+Nesta etapa, foi realizado um processo de enumeração do protocolo SMB (Server Message Block), com o objetivo de identificar e analisar as informações disponibilizadas por um serviço SMB em um ambiente de laboratório autorizado.
+
+A atividade permitiu compreender como funciona a exposição de informações por meio desse protocolo e sua importância durante a fase de reconhecimento em testes de segurança cibernética.
+
+Utilizei a ferramenta **Enum4linux**, para realizar a enumeração de informações relacionadas ao serviço SMB, em busca de:
+
+- Informações do servidor SMB;
+
+- Usuários identificados no ambiente;
+
+- Grupos e informações de domínio.
+
+Comando usado: **sudo enum4linux -a 10.0.2.3 | tee enum.txt**
+<br>
+<br>
+<img width="871" height="623" alt="image" src="https://github.com/user-attachments/assets/264fb7e5-46eb-4845-affd-3ac9f31e3106" />
+<br>
+<br>
+Após rodar o comando, a ferramenta Enum4linux iniciou o processo de enumeração do serviço SMB no endereço IP 10.0.2.3.
+
+Durante a execução, a ferramenta começou a realizar consultas para coletar informações disponibilizadas pelo serviço, direcionando a saída do processo para o arquivo enum.txt.
+
+Esse procedimento permitiu armazenar os dados coletados para análise posterior.
+<br>
+<br>
+<img width="862" height="580" alt="image" src="https://github.com/user-attachments/assets/1b889c26-c62c-4e60-a4d1-460ac8007edb" />
+<br>
+<br>
+Durante o processo de enumeração, a ferramenta Enum4linux identificou nomes de contas existentes no sistema, associados aos seus respectivos RIDs, e os dados coletados serviram como base para a etapa de análise de ataques de força bruta contra mecanismos de autenticação.
+
+Iniciei a preparação das wordlists de usuários e senhas que seriam utilizadas na próxima etapa do laboratório. O objetivo dessa preparação foi estudar a técnica de Password Spraying, utilizada em avaliações de segurança para verificar a resistência dos mecanismos de autenticação contra tentativas de acesso com senhas comuns.
+<br>
+<br>
+<img width="613" height="76" alt="image" src="https://github.com/user-attachments/assets/3efef050-f4b7-4cec-8c16-083f1945272e" />
+<br>
+<br>
+Após preparar as wordlists de usuários e senhas, foi utilizada a ferramenta Medusa para realizar testes de autenticação no serviço SMB do ambiente de laboratório autorizado.
+
+Comando utilizado: **medusa -h 10.0.2.3 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50**
+<br>
+<br>
+<img width="888" height="447" alt="image" src="https://github.com/user-attachments/assets/97022fec-5ca8-4119-94e1-772ed64af6f0" />
+<br>
+<br>
+A ferramenta identificou uma combinação de credenciais válida, possibilitando o acesso ao serviço analisado.
+
+Agora podemos testar e realizar a autentição, utilizando o SMBClient, uma ferramenta de linha de comando que permite interagir com servidores SMB.
+<br>
+<br>
+<img width="759" height="325" alt="image" src="https://github.com/user-attachments/assets/e6eb922d-5c7c-4b5d-be57-b1b73f3fa287" />
+<br>
+<br>
+Após executar o SMBClient e informar a senha correspondente à conta identificada anteriormente, foi possível estabelecer uma conexão autenticada com o serviço SMB.
+
+Com o acesso concedido, foi possível visualizar os arquivos e diretórios disponibilizados nos compartilhamentos do servidor.
+
+Assim finalizando o meu estudo nesta parte!
+
+O laboratório reforçou a importância de compreender as técnicas utilizadas em avaliações de segurança para identificar possíveis vulnerabilidades antes que sejam exploradas por agentes mal-intencionados.
+
+Também permitiu eu perceber como uma combinação de credenciais comprometidas e permissões inadequadas pode resultar na exposição de arquivos e informações importantes.
+
+## Considerações Finais
+
+A realização deste laboratório prático, me proporcionou uma experiência importante para compreender como ataques de força bruta podem comprometer mecanismos de autenticação em serviços de rede.
+
+## Principais conhecimentos adquiridos
+
+- Compreensão do funcionamento do protocolo SMB;
+
+- Identificação de usuários e informações por meio da enumeração;
+
+- Criação e organização de wordlists no Linux;
+
+- Conhecimento prático das ferramentas Enum4linux, Medusa e SMBClient, Nmap e DVWA;
+
+- Compreensão das diferenças entre força bruta e Password Spraying;
+
+- Análise dos riscos relacionados à exposição de credenciais;
+
+- Entendimento da importância das permissões de acesso aos compartilhamentos.
+
+
+
+
+
+
 
 
